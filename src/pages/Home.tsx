@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BANNERS, EMPRESAS_RESUMO, EMPRESA_ATALHOS, SERVICE_GROUPS_INFO, TOP_TAREFAS, findPage, noticias } from '../data/site'
 
@@ -23,8 +23,12 @@ function Banner() {
     return () => clearInterval(t)
   }, [paused])
   const b = BANNERS[i]
+  const x0 = useRef<number | null>(null)
+  const go = (d: number) => setI((v) => (v + d + BANNERS.length) % BANNERS.length)
   return (
-    <section className="banner" aria-roledescription="carrossel" aria-label="Destaques" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <section className="banner" aria-roledescription="carrossel" aria-label="Destaques" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onTouchStart={(e) => { x0.current = e.touches[0].clientX; setPaused(true) }}
+      onTouchEnd={(e) => { if (x0.current === null) return; const dx = e.changedTouches[0].clientX - x0.current; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0.current = null }}>
       <a href={b.href} target="_blank" rel="noreferrer"><img src={b.src} alt={b.alt} /></a>
       <button className="arrow prev" aria-label="Destaque anterior" onClick={() => setI((i - 1 + BANNERS.length) % BANNERS.length)}><Icon name="esquerda" /></button>
       <button className="arrow next" aria-label="Próximo destaque" onClick={() => setI((i + 1) % BANNERS.length)}><Icon name="direita" /></button>
@@ -86,7 +90,7 @@ export function Home() {
       <section className="section" aria-labelledby="h-sit" style={{ paddingBottom: 24 }}>
         <div className="wrap">
           <h2 id="h-sit">O que está acontecendo?</h2>
-          <div className="grid" style={{ ['--min' as string]: '180px', marginTop: 20 }}>
+          <div className="grid g2m" style={{ ['--min' as string]: '180px', marginTop: 20 }}>
             {SERVICE_GROUPS_INFO.map((g) => (
               <Link key={g.name} to={`/servicos#${slugify(g.name)}`} className="card" style={{ alignItems: 'flex-start' }}>
                 <span className="icon-box"><Icon name={g.icon} /></span>
@@ -107,7 +111,7 @@ export function Home() {
             </div>
             <p style={{ maxWidth: 440, color: 'var(--muted)' }}>Uma cooperativa com energia, soluções industriais e telecomunicações. Cada negócio tem a sua porta.</p>
           </div>
-          <div className="grid" style={{ ['--min' as string]: '230px' }}>
+          <div className="grid hscroll" style={{ ['--min' as string]: '230px' }}>
             {EMPRESAS_RESUMO.map((e) => (
               <Link key={e.path} to={e.path} className="biz" style={{ borderTop: `5px solid ${e.cor}` }}>
                 <span className="eyebrow" style={{ fontSize: 12, color: 'var(--muted)' }}>{e.publico}</span>
@@ -130,7 +134,7 @@ export function Home() {
               ))}
             </div>
           </div>
-          <div className="grid" role="tabpanel" style={{ ['--min' as string]: '260px' }}>
+          <div className="grid hscroll" role="tabpanel" style={{ ['--min' as string]: '260px' }}>
             {noticias.filter((n) => n.tipo === aba).slice(0, 4).map((n) => (
               <a key={n.slug} href={n.href} target="_blank" rel="noreferrer" className="card" style={{ padding: 14 }}>
                 <div className="media">{n.thumb ? <img src={n.thumb} alt="" loading="lazy" /> : <span>[foto da notícia]</span>}</div>
@@ -148,7 +152,7 @@ export function Home() {
       <section className="section" aria-labelledby="h-prec">
         <div className="wrap">
           <h2 id="h-prec">Do que você precisa?</h2>
-          <div className="grid" style={{ ['--min' as string]: '220px', marginTop: 22 }}>
+          <div className="grid g2m" style={{ ['--min' as string]: '220px', marginTop: 22 }}>
             {atalhos.map((a) => <Link key={a.to} to={a.to} className="card"><h3>{a.t}</h3><p>{a.d}</p></Link>)}
           </div>
         </div>
@@ -156,13 +160,13 @@ export function Home() {
 
       <section className="section soft" aria-labelledby="h-com">
         <div className="wrap" style={{ display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'center' }}>
-          <div style={{ flex: '1 1 380px' }}>
+          <div style={{ flex: '1 1 300px' }}>
             <div className="eyebrow">Comunidade</div>
             <h2 id="h-com" style={{ marginTop: 8 }}>Programas que fazem a diferença</h2>
             <p className="lead">Fundo Mais Energia, Energia Forte no Campo, Auxílio Pecúlio, Coprel na Escola e Coprel Ecologia.</p>
             <p style={{ marginTop: 18 }}><Link to="/comunidade" className="btn btn-primary">Conhecer os programas</Link></p>
           </div>
-          <div style={{ flex: '1 1 420px' }} className="stats">
+          <div style={{ flex: '1 1 420px' }} className="stats stats-2">
             <div className="stat"><b>2 mil+</b><span>famílias no Fundo Mais Energia</span></div>
             <div className="stat"><b>550 km</b><span>de rede trifásica no campo</span></div>
             <div className="stat"><b>80 mil+</b><span>crianças no Coprel na Escola</span></div>

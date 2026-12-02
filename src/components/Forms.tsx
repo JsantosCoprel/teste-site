@@ -89,10 +89,24 @@ const FORMS: Record<FormId, { title: string; desc: string; fields: F[]; submit: 
   },
 }
 
+/** Preenchimento automático e teclado certo no celular */
+function hints(f: F): Record<string, string> {
+  const l = f.label.toLowerCase()
+  if (f.type === 'email') return { autoComplete: 'email', inputMode: 'email' }
+  if (f.type === 'tel') return { autoComplete: 'tel', inputMode: 'tel' }
+  if (f.type === 'number') return { inputMode: 'decimal' }
+  if (/^nome/.test(l)) return { autoComplete: 'name', autoCapitalize: 'words' }
+  if (/^cidade|munic/.test(l)) return { autoComplete: 'address-level2' }
+  if (/endere/.test(l)) return { autoComplete: 'street-address' }
+  if (/cep/.test(l)) return { autoComplete: 'postal-code', inputMode: 'numeric' }
+  if (/cpf|cnpj|matr[ií]cula|c[oó]digo|unidade consumidora|leitura/.test(l)) return { inputMode: 'numeric' }
+  return {}
+}
+
 function Field({ f }: { f: F }) {
   const id = useId()
   const req = f.required ? <span aria-hidden="true" style={{ color: 'var(--red)' }}> *</span> : null
-  const common = { id, name: f.label, required: f.required, 'aria-describedby': f.hint ? id + '-h' : undefined }
+  const common = { id, name: f.label, required: f.required, 'aria-describedby': f.hint ? id + '-h' : undefined, ...hints(f) }
   return (
     <div className="field" style={f.full ? { gridColumn: '1 / -1' } : undefined}>
       <label htmlFor={id}>{f.label}{req}</label>

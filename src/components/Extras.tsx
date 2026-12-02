@@ -40,11 +40,11 @@ export function CookieBanner() {
   if (state) return null
   const save = (v: string) => { store.set('coprel-cookies', v); setState(v) }
   return (
-    <div className="cookie" role="dialog" aria-modal="false" aria-labelledby="ck-t">
+    <div className="cookie" role="region" aria-label="Aviso de cookies">
       <div className="wrap cookie-in">
         <div>
           <strong id="ck-t">Sua privacidade</strong>
-          <p>Usamos cookies necessários para o site funcionar. Outros cookies, de análise e de marketing, só com a sua autorização. Saiba mais na <Link to="/privacidade">Política de Privacidade</Link>.</p>
+          <p>Usamos cookies necessários para o site funcionar. Os de análise e marketing, só com a sua autorização. <Link to="/privacidade">Política de Privacidade</Link>.</p>
           {prefs && (
             <div className="ck-prefs">
               <label className="check"><input type="checkbox" checked disabled /> <span><b>Necessários</b>: sempre ativos</span></label>
@@ -71,11 +71,16 @@ export function A11yWidget() {
   const [hc, setHc] = useState(() => store.get('coprel-hc') === '1')
   useEffect(() => { document.documentElement.style.fontSize = `${scale}%`; store.set('coprel-scale', String(scale)) }, [scale])
   useEffect(() => { document.documentElement.classList.toggle('hc', hc); store.set('coprel-hc', hc ? '1' : '0') }, [hc])
+  useEffect(() => {
+    const abrir = () => setOpen(true)
+    window.addEventListener('coprel:a11y', abrir)
+    return () => window.removeEventListener('coprel:a11y', abrir)
+  }, [])
   return (
     <div className="a11y">
       {open && (
         <div className="a11y-panel" role="group" aria-label="Opções de acessibilidade">
-          <strong>Acessibilidade</strong>
+          <div className="a11y-top"><strong>Acessibilidade</strong><button className="a11y-x" aria-label="Fechar opções de acessibilidade" onClick={() => setOpen(false)}>×</button></div>
           <div className="a11y-row">
             <button onClick={() => setScale(Math.max(90, scale - 10))} aria-label="Diminuir texto">A−</button>
             <span aria-live="polite">{scale}%</span>
