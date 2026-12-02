@@ -791,4 +791,33 @@ export const BANNERS = [
   { src: U('_uploads/c09fb205-dddb-49fa-9ca7-72256ba29ec8.jpeg'), alt: 'Natal Coprel', href: 'https://www.youtube.com/user/coprel' },
 ]
 
+/** Foto padrão do banner de cada seção (arquivos do site atual) */
+export const SECTION_BG: Record<SectionId, string> = {
+  servicos: U('Assets/img/Paginas-Fixas/Energia/energia_distribuicao_01.webp'),
+  empresas: U('Assets/img/Paginas-Fixas/Energia/energia_geracao_01.webp'),
+  cooperativa: U('Assets/img/Paginas-Fixas/Energia/energia_comercializacao_02.webp'),
+  comunidade: U('_uploads/Conteudo/MAIS%20ENERGIA%201.png'),
+  noticias: U('Assets/img/Paginas-Fixas/Energia/energia_comercializacao_01.webp'),
+  atendimento: U('Assets/img/Paginas-Fixas/Energia/energia_distribuicao_01.webp'),
+  institucional: U('Assets/img/Paginas-Fixas/Energia/energia_comercializacao_02.webp'),
+}
+
+/** Fotos específicas por página */
+const HERO: Record<string, string> = {
+  '/empresas/geracao/usinas': U('_uploads/Conteudo/pchtiohugook.png'),
+  '/empresas/solucoes': U('_uploads/Conteudo/pchdreherok.png'),
+  '/empresas/solucoes/operacao-e-manutencao-de-usinas': U('_uploads/Conteudo/pchforquilhaok.png'),
+  '/empresas/solucoes/usinas-atendidas': U('_uploads/Conteudo/pchstoantoniook.png'),
+  '/empresas/distribuicao/subestacoes': U('Assets/img/Paginas-Fixas/Energia/energia_distribuicao_01.webp'),
+  '/servicos/geracao-distribuida': U('_uploads/Conteudo/cghmirimok.png'),
+  '/servicos/normas-tecnicas': U('_uploads/Conteudo/_thumbs/imagensrevitalizacao/imagens%20webp/RIC-MT.webp'),
+  '/servicos/tarifas/bandeiras': U('_uploads/Conteudo/_thumbs/imagensrevitalizacao/imagens%20webp/bandeira%20verde.webp'),
+  '/servicos/novo-codigo-uc': U('_uploads/Conteudo/mudancaUCok.png'),
+  '/servicos/informar-leitura': U('_uploads/ad41b62d-4392-4dfb-9d47-cb6a27142664.jpeg'),
+  '/comunidade/fundo-mais-energia': U('_uploads/Conteudo/MAIS%20ENERGIA%201.png'),
+  '/cooperativa/mascotes': U('_uploads/Conteudo/V3-Coprelitos.png'),
+  '/cooperativa/nossa-historia': U('_uploads/Conteudo/cghpinheirinhook.png'),
+}
+for (const p of allPages) if (!p.hero) p.hero = HERO[p.path] ?? SECTION_BG[p.section]
+
 export const findPage = (path: string) => allPages.find((p) => p.path === path)

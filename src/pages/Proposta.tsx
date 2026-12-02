@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { SECTIONS, allPages } from '../data/site'
+import { SECTION_BG, SECTIONS, allPages } from '../data/site'
 import { Crumbs } from './Pages'
 
 const HOJE = [
@@ -36,7 +36,7 @@ export function Proposta() {
   const comLegado = allPages.filter((p) => p.legacy?.length).length
   return (
     <>
-      <div className="phead"><div className="wrap">
+      <div className="phead has-bg" style={{ backgroundImage: `linear-gradient(90deg, rgba(27,20,100,.96) 0%, rgba(27,20,100,.82) 45%, rgba(27,20,100,.35) 100%), url("${SECTION_BG.institucional}")` }}><div className="wrap">
         <Crumbs items={[{ label: 'Análise e proposta' }]} />
         <div className="inner"><div>
           <div className="eyebrow">Proposta de redesign · dezembro de 2026</div>

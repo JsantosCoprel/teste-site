@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { CONTATOS, EMPRESAS_RESUMO, PRESENCIAL, SECTIONS, SERVICE_GROUPS, allPages, cooperativa, comunidade, noticias } from '../data/site'
+import { CONTATOS, EMPRESAS_RESUMO, PRESENCIAL, SECTION_BG, SECTIONS, SERVICE_GROUPS, allPages, cooperativa, comunidade, noticias } from '../data/site'
 import type { Page, SectionId } from '../data/types'
 import { Blocks } from '../components/Blocks'
 import { Icon } from '../components/Icon'
@@ -28,7 +28,7 @@ export function Crumbs({ items }: { items: { label: string; to?: string }[] }) {
 
 function Head({ title, summary, crumbs, eyebrow, tags, hero }: { title: string; summary: string; crumbs: { label: string; to?: string }[]; eyebrow?: string; tags?: React.ReactNode; hero?: string }) {
   return (
-    <div className="phead">
+    <div className={`phead ${hero ? 'has-bg' : ''}`} style={hero ? { backgroundImage: `linear-gradient(90deg, rgba(27,20,100,.96) 0%, rgba(27,20,100,.82) 45%, rgba(27,20,100,.35) 100%), url("${hero}")` } : undefined}>
       <div className="wrap">
         <Crumbs items={crumbs} />
         <div className="inner">
@@ -38,7 +38,6 @@ function Head({ title, summary, crumbs, eyebrow, tags, hero }: { title: string; 
             <p className="lead">{summary}</p>
             {tags && <div className="row" style={{ marginTop: 14, gap: 8 }}>{tags}</div>}
           </div>
-          {hero && <img className="hero-img" src={hero} alt="" />}
         </div>
       </div>
     </div>
@@ -92,7 +91,7 @@ export const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').to
 export function ServicosHub() {
   return (
     <>
-      <Head title="Serviços" summary="Tudo o que o cooperante resolve com a Coprel, organizado por assunto." crumbs={[{ label: 'Serviços' }]} />
+      <Head title="Serviços" summary="Tudo o que o cooperante resolve com a Coprel, organizado por assunto." crumbs={[{ label: 'Serviços' }]} hero={SECTION_BG.servicos} />
       <div className="wrap" style={{ padding: '40px 24px 72px', display: 'grid', gap: 48 }}>
         {SERVICE_GROUPS.map((g) => (
           <section key={g} id={slug(g)} aria-labelledby={`g-${slug(g)}`}>
@@ -118,7 +117,7 @@ export function ServicosHub() {
 export function EmpresasHub() {
   return (
     <>
-      <Head title="Nossas empresas" summary="Energia, Soluções e Telecom: a Coprel é uma cooperativa com várias frentes de negócio. Escolha a que você procura." crumbs={[{ label: 'Nossas empresas' }]} />
+      <Head title="Nossas empresas" summary="Energia, Soluções e Telecom: a Coprel é uma cooperativa com várias frentes de negócio. Escolha a que você procura." crumbs={[{ label: 'Nossas empresas' }]} hero={SECTION_BG.empresas} />
       <div className="wrap" style={{ padding: '40px 24px 72px' }}>
         <div className="grid" style={{ ['--min' as string]: '300px' }}>
           {EMPRESAS_RESUMO.map((e) => (
@@ -139,7 +138,7 @@ export function ListHub({ id }: { id: 'cooperativa' | 'comunidade' }) {
   const s = SECTIONS.find((x) => x.id === id)!
   return (
     <>
-      <Head title={s.label} summary={s.desc + '.'} crumbs={[{ label: s.label }]} />
+      <Head title={s.label} summary={s.desc + '.'} crumbs={[{ label: s.label }]} hero={SECTION_BG[id]} />
       <div className="wrap" style={{ padding: '40px 24px 72px' }}>
         <div className="grid" style={{ ['--min' as string]: '260px' }}>
           {list.map((p) => <Link key={p.path} to={p.path} className="card"><h3>{p.title} {p.isNew && <span className="tag">Novo</span>}</h3><p>{p.summary}</p></Link>)}
@@ -153,7 +152,7 @@ export function Noticias() {
   const [f, setF] = useState<'Tudo' | 'Notícia' | 'Coprel TV' | 'CoprelCast'>('Tudo')
   return (
     <>
-      <Head title="Notícias" summary="Coprel Notícias, Coprel TV, CoprelCast e informativos em um só lugar." crumbs={[{ label: 'Notícias' }]} />
+      <Head title="Notícias" summary="Coprel Notícias, Coprel TV, CoprelCast e informativos em um só lugar." crumbs={[{ label: 'Notícias' }]} hero={SECTION_BG.noticias} />
       <div className="wrap" style={{ padding: '32px 24px 72px' }}>
         <div className="tabs" role="tablist" aria-label="Filtrar conteúdo" style={{ marginBottom: 24 }}>
           {(['Tudo', 'Notícia', 'Coprel TV', 'CoprelCast'] as const).map((t) => <button key={t} role="tab" aria-selected={f === t} onClick={() => setF(t)}>{t === 'Notícia' ? 'Notícias' : t}</button>)}
@@ -190,7 +189,7 @@ export function Busca() {
   }, [q])
   return (
     <>
-      <Head title="Buscar no site" summary="Procure por serviço, assunto ou palavra-chave." crumbs={[{ label: 'Busca' }]} />
+      <Head title="Buscar no site" summary="Procure por serviço, assunto ou palavra-chave." crumbs={[{ label: 'Busca' }]} hero={SECTION_BG.atendimento} />
       <div className="wrap" style={{ padding: '32px 24px 72px', maxWidth: 900 }}>
         <form className="search" role="search" style={{ marginTop: 0 }} onSubmit={(e) => { e.preventDefault(); const v = new FormData(e.currentTarget).get('q'); setParams({ q: String(v ?? '') }) }}>
           <label htmlFor="q" className="sr-only">Termo de busca</label>
@@ -215,7 +214,7 @@ export function MapaDoSite() {
   const total = allPages.length
   return (
     <>
-      <Head title="Mapa do site e de-para das URLs" summary={`Todas as ${total} páginas da proposta, com a URL nova e as páginas atuais que ela substitui. Serve de base para os redirecionamentos 301.`} crumbs={[{ label: 'Mapa do site' }]} />
+      <Head title="Mapa do site e de-para das URLs" summary={`Todas as ${total} páginas da proposta, com a URL nova e as páginas atuais que ela substitui. Serve de base para os redirecionamentos 301.`} crumbs={[{ label: 'Mapa do site' }]} hero={SECTION_BG.institucional} />
       <div className="wrap" style={{ padding: '32px 24px 72px' }}>
         <div className="tbl-wrap">
           <table>
@@ -274,7 +273,7 @@ export function Locais() {
   const f = (rows: string[][]) => rows.filter((r) => !q || norm(r[0]).includes(norm(q)))
   return (
     <>
-      <Head title="Locais de atendimento" summary="Sede da Coprel, sindicatos parceiros e correspondentes bancários para pagar a fatura." crumbs={[{ label: 'Atendimento', to: '/atendimento' }, { label: 'Locais de atendimento' }]} eyebrow="Atendimento" />
+      <Head title="Locais de atendimento" summary="Sede da Coprel, sindicatos parceiros e correspondentes bancários para pagar a fatura." crumbs={[{ label: 'Atendimento', to: '/atendimento' }, { label: 'Locais de atendimento' }]} eyebrow="Atendimento" hero={SECTION_BG.atendimento} />
       <div className="wrap page-body" style={{ gridTemplateColumns: '1fr' }}>
         <div className="blocks">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center', justifyContent: 'space-between' }}>
