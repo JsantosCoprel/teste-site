@@ -205,7 +205,11 @@ export function Busca() {
 }
 
 export function MapaDoSite() {
-  const rows = allPages.filter((p) => p.legacy?.length || p.isNew)
+  const hubs: Page[] = [
+    { path: '/servicos', title: 'Serviços (central)', section: 'servicos', summary: '', kind: 'hub', blocks: [], legacy: ['coprel.com.br/energia/servicos-ao-cliente'] },
+    { path: '/noticias', title: 'Notícias', section: 'noticias', summary: '', kind: 'hub', blocks: [], legacy: ['coprel.com.br/blog', 'coprel.com.br/noticias-coprel', 'coprel.com.br/coprelcast'] },
+  ]
+  const rows = [...hubs, ...allPages.filter((p) => p.path !== '/noticias' && (p.legacy?.length || p.isNew))]
   const total = allPages.length
   return (
     <>

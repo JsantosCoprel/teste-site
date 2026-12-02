@@ -154,7 +154,7 @@ function Footer() {
         </div>
         <div className="base">
           <span>© Coprel Cooperativa · Encarregado de dados: [nome] · [e-mail]</span>
-          <span><a href="https://intranet.coprel.com.br/home/">Intranet</a> · Facebook · Instagram · YouTube · LinkedIn · Spotify</span>
+          <span><a href="https://intranet.coprel.com.br/home/">Intranet</a> · Webmail · Facebook · Instagram · YouTube · LinkedIn · Spotify</span>
         </div>
       </div>
     </footer>

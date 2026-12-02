@@ -302,24 +302,24 @@ export const empresas: Page[] = [
 
 /* ---------------- COOPERATIVA ---------------- */
 
-const coop = (slug: string, title: string, summary: string, legacy: string, blocks: Block[] = []) =>
-  info('cooperativa', `/cooperativa/${slug}`, title, summary, blocks, { legacy: [L(legacy)] })
+const coop = (slug: string, title: string, summary: string, legacy: string | string[], blocks: Block[] = []) =>
+  info('cooperativa', `/cooperativa/${slug}`, title, summary, blocks, { legacy: (Array.isArray(legacy) ? legacy : [legacy]).map(L) })
 
 export const cooperativa: Page[] = [
   coop('quem-somos', 'Quem somos', 'A Coprel Cooperativa: missão, atuação e o ecossistema de empresas.', '/institucional/a-coprel/coprel-cooperativa'),
   coop('nossa-historia', 'Nossa história', 'Linha do tempo da Coprel.', '/linha-do-tempo'),
   coop('mensagem-da-presidencia', 'Mensagem da Presidência', 'Palavra da presidência aos cooperantes.', '/institucional/a-coprel/mensagem-da-presidencia'),
-  coop('governanca', 'Governança e conselhos', 'Conselhos de Administração, Fiscal e Consultivo.', '/institucional/a-coprel/conselhos', [migrar('Inclui o conteúdo do Conselho Consultivo, hoje em página separada.')]),
+  coop('governanca', 'Governança e conselhos', 'Conselhos de Administração, Fiscal e Consultivo.', ['/institucional/a-coprel/conselhos', '/institucional/a-coprel/conselho-consultivo'], [migrar('Inclui o conteúdo do Conselho Consultivo, hoje em página separada.')]),
   coop('codigo-de-conduta', 'Código de Conduta e Ética', 'Princípios que orientam a cooperativa.', '/institucional/a-coprel/codigo-de-conduta-e-etica'),
   coop('manual-do-cooperante', 'Manual do Cooperante', 'Guia do cooperante: participação, assembleias e serviços.', '/institucional/a-coprel/manual-do-cooperante'),
   coop('cooperativismo', 'O cooperativismo', 'O que é uma cooperativa e como ela funciona.', '/institucional/o-cooperativismo'),
-  coop('transparencia', 'Transparência e relatórios', 'Balanço social, relatório de sustentabilidade e relatório de transparência salarial.', '/comunicacao/relatorio-de-transparencia-e-igualdade-salarial-de-mulheres-e-homens', [
+  coop('transparencia', 'Transparência e relatórios', 'Balanço social, relatório de sustentabilidade e relatório de transparência salarial.', ['/comunicacao/relatorio-de-transparencia-e-igualdade-salarial-de-mulheres-e-homens', '/institucional/a-coprel/balanco-social', '/comunicacao/relatorio-de-sustentabilidade'], [
     { t: 'table', title: 'Relatórios', cols: ['Documento', 'Ano', 'Arquivo'], rows: [
       ['Balanço Social', '[ano]', 'PDF'], ['Relatório de Sustentabilidade', '[ano]', 'PDF'], ['Relatório de Transparência e Igualdade Salarial', '[ano]', 'PDF'],
     ] },
   ]),
   coop('programas-de-qualidade', 'Programas de qualidade', 'Certificações e programas de gestão.', '/institucional/programas-de-qualidade'),
-  coop('memoria', 'Memória Coprel', 'Livros de Olavo Stefanello, Histórias e Dicionário Copreliano.', '/comunicacao/olavo-stefanello', [migrar('Reúne 3 páginas que hoje ficam soltas em Comunicação.')]),
+  coop('memoria', 'Memória Coprel', 'Livros de Olavo Stefanello, Histórias e Dicionário Copreliano.', ['/comunicacao/olavo-stefanello', '/comunicacao/historias-coprelianas', '/comunicacao/dicionario-copreliano'], [migrar('Reúne 3 páginas que hoje ficam soltas em Comunicação.')]),
   coop('mascotes', 'Coprelito e Coprelita', 'Os mascotes da Coprel.', '/institucional/a-coprel/mascotes'),
   coop('posto-amisa', 'Posto Amisa BR', 'Posto de combustíveis da Coprel.', '/institucional/posto-amisa'),
 ]
@@ -420,7 +420,7 @@ export const institucional: Page[] = [
   info('institucional', '/privacidade', 'Política de privacidade', 'Como a Coprel trata dados pessoais, conforme a LGPD.', [
     { t: 'text', title: 'Encarregado de dados (DPO)', body: '[Nome do encarregado] · [e-mail do encarregado]' },
     migrar('Texto integral da política vigente. Uma única URL (hoje existem duas).'),
-  ], { compliance: 'LGPD: identidade e contato do encarregado divulgados de forma clara.' }),
+  ], { legacy: [L('/politica-de-privacidade'), 'URL alternativa usada no formulário de newsletter'], compliance: 'LGPD: identidade e contato do encarregado divulgados de forma clara.' }),
   info('institucional', '/acessibilidade', 'Acessibilidade', 'Compromisso da Coprel com um site acessível a todas as pessoas.', [
     { t: 'list', title: 'O que este site oferece', items: ['Navegação completa pelo teclado', 'Atalho "Pular para o conteúdo"', 'Tabelas em texto, sem imagens de tabela', 'Contraste mínimo de 4,5:1', 'Formulários com rótulos e mensagens de erro'] },
     { t: 'text', title: 'Referências', body: 'Lei Brasileira de Inclusão (Lei 13.146/2015, art. 63) e ABNT NBR 17225:2025.' },
