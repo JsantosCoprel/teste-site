@@ -6,7 +6,9 @@ Protótipo navegável da proposta de redesign do **coprel.com.br** (dezembro de 
 - Todas as páginas do mapa atual com **de-para das URLs** (`/mapa-do-site`), base para os redirecionamentos 301
 - Página **/proposta** com o diagnóstico, a nova arquitetura e a matriz de conformidade (REN ANEEL 1.000/2021, LBI art. 63 e LGPD)
 - Formulários de nova ligação (PF/PJ), geração distribuída, ouvidoria, fale conosco, patrocínio, fornecedores, denúncia e leitura (somente front-end)
-- Conteúdo entre `[colchetes]` e blocos "a migrar" ainda precisam vir do site atual
+- Identidade visual do site atual: Space Grotesk, índigo #1B1464 e limão #C5E505, logo e cabeçalho no mesmo padrão
+- Conteúdo real de cada página do coprel.com.br (textos, tabelas, documentos e imagens apontando para o site atual)
+- Itens entre `[colchetes]` e blocos "a migrar" ainda precisam ser preenchidos
 
 ## Rodar
 

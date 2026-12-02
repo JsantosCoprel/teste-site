@@ -36,13 +36,13 @@ export function Proposta() {
   const comLegado = allPages.filter((p) => p.legacy?.length).length
   return (
     <>
-      <div className="soft"><div className="wrap">
+      <div className="phead"><div className="wrap">
         <Crumbs items={[{ label: 'Análise e proposta' }]} />
-        <div className="page-head" style={{ borderBottom: 0 }}>
+        <div className="inner"><div>
           <div className="eyebrow">Proposta de redesign · dezembro de 2026</div>
-          <h1 style={{ marginTop: 8 }}>Novo site da Coprel: organizado pelo que o cooperante precisa</h1>
-          <p className="lead">O site atual se organiza pelo organograma: 7 menus, mais de 60 links e 6 marcas misturadas. A proposta reorganiza tudo em 5 menus por necessidade, corrige os pontos regulatórios e prepara os redirecionamentos.</p>
-        </div>
+          <h1>Novo site da Coprel: organizado pelo que o cooperante precisa</h1>
+          <p className="lead">O site atual se organiza pelo organograma: 7 menus, mais de 60 links e várias marcas misturadas. A proposta reorganiza tudo em menus por necessidade, mantém a identidade visual da Coprel, corrige os pontos regulatórios e prepara os redirecionamentos.</p>
+        </div></div>
       </div></div>
 
       <div className="wrap" style={{ padding: '40px 24px 72px', display: 'grid', gap: 56 }}>
@@ -50,7 +50,7 @@ export function Proposta() {
           <h2 id="h-n" className="sr-only">Números</h2>
           <div className="kpis">
             <div className="kpi" style={{ background: '#FDECEA' }}><b style={{ color: '#A8322A' }}>7 → 5</b>menus principais</div>
-            <div className="kpi" style={{ background: '#E9F1FA' }}><b style={{ color: '#0B3B6E' }}>{allPages.length}</b>páginas na proposta</div>
+            <div className="kpi" style={{ background: '#ECEBF8' }}><b style={{ color: 'var(--indigo)' }}>{allPages.length}</b>páginas na proposta</div>
             <div className="kpi" style={{ background: '#E8F5E6' }}><b style={{ color: '#1A6B28' }}>{comLegado}</b>com de-para de URL antiga</div>
             <div className="kpi" style={{ background: '#FFF3DC' }}><b style={{ color: '#7A4F00' }}>{novas}</b>páginas novas ou reformuladas</div>
           </div>
@@ -70,7 +70,7 @@ export function Proposta() {
               <div className="grid" style={{ ['--min' as string]: '200px' }}>
                 {SECTIONS.map((s) => {
                   const n = allPages.filter((p) => p.section === s.id).length
-                  return <Link key={s.id} to={s.path} className="card" style={{ background: 'var(--navy)', color: '#fff', borderColor: 'var(--navy)' }}><h3 style={{ color: '#fff' }}>{s.label}</h3><p style={{ color: '#C7D5E3' }}>{s.desc}</p><span style={{ fontSize: 13, color: '#8FD686' }}>{n} páginas</span></Link>
+                  return <Link key={s.id} to={s.path} className="card" style={{ background: 'var(--indigo)', color: '#fff', borderColor: 'var(--indigo)' }}><h3 style={{ color: '#fff' }}>{s.label}</h3><p style={{ color: '#D9D7F0' }}>{s.desc}</p><span style={{ fontSize: 13, color: 'var(--lime)' }}>{n} páginas</span></Link>
                 })}
               </div>
               <p className="note" style={{ marginTop: 12 }}>Barra superior fixa com emergência, WhatsApp, Trabalhe conosco, Fornecedores e Intranet. Atendimento e Discoprel sempre visíveis.</p>

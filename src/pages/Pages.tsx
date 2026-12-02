@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { CONTATOS, EMPRESAS_RESUMO, SECTIONS, SERVICE_GROUPS, allPages, cooperativa, comunidade, noticias } from '../data/site'
+import { CONTATOS, EMPRESAS_RESUMO, PRESENCIAL, SECTIONS, SERVICE_GROUPS, allPages, cooperativa, comunidade, noticias } from '../data/site'
 import type { Page, SectionId } from '../data/types'
 import { Blocks } from '../components/Blocks'
 import { Icon } from '../components/Icon'
@@ -26,16 +26,19 @@ export function Crumbs({ items }: { items: { label: string; to?: string }[] }) {
   )
 }
 
-function Head({ title, summary, crumbs, eyebrow, tags }: { title: string; summary: string; crumbs: { label: string; to?: string }[]; eyebrow?: string; tags?: React.ReactNode }) {
+function Head({ title, summary, crumbs, eyebrow, tags, hero }: { title: string; summary: string; crumbs: { label: string; to?: string }[]; eyebrow?: string; tags?: React.ReactNode; hero?: string }) {
   return (
-    <div className="soft">
+    <div className="phead">
       <div className="wrap">
         <Crumbs items={crumbs} />
-        <div className="page-head" style={{ borderBottom: 0 }}>
-          {eyebrow && <div className="eyebrow">{eyebrow}</div>}
-          <h1 style={{ marginTop: eyebrow ? 8 : 0 }}>{title}</h1>
-          <p className="lead">{summary}</p>
-          {tags && <div className="row" style={{ marginTop: 14, gap: 8 }}>{tags}</div>}
+        <div className="inner">
+          <div>
+            {eyebrow && <div className="eyebrow">{eyebrow}</div>}
+            <h1>{title}</h1>
+            <p className="lead">{summary}</p>
+            {tags && <div className="row" style={{ marginTop: 14, gap: 8 }}>{tags}</div>}
+          </div>
+          {hero && <img className="hero-img" src={hero} alt="" />}
         </div>
       </div>
     </div>
@@ -53,14 +56,14 @@ export function PageView({ page }: { page: Page }) {
   return (
     <>
       <Head title={page.title} summary={page.summary} crumbs={crumbs} eyebrow={page.group ?? sec.label}
-        tags={page.isNew ? <span className="tag tag-new">Página nova na proposta</span> : undefined} />
+        tags={page.isNew ? <span className="tag">Página nova na proposta</span> : undefined} hero={page.hero} />
       <div className="wrap page-body">
         <Blocks blocks={page.blocks} />
         <aside className="aside" aria-label="Informações complementares">
           {page.kind === 'service' && (
-            <div className="box">
+            <div className="box box-help">
               <h2>Precisa de ajuda?</h2>
-              <p style={{ fontSize: 14, color: 'var(--muted)' }}>Emergência: <a href="tel:116">116</a> (24h)<br />WhatsApp: <a href={CONTATOS.whatsappLink}>{CONTATOS.whatsapp}</a><br /><Link to="/atendimento">Todos os canais</Link></p>
+              <p style={{ fontSize: 15 }}>Emergência: <a href="tel:116">116</a> (24h)<br />WhatsApp: <a href={CONTATOS.whatsappLink}>{CONTATOS.whatsapp}</a><br /><Link to="/atendimento">Todos os canais</Link></p>
             </div>
           )}
           {related.length > 0 && (
@@ -99,7 +102,7 @@ export function ServicosHub() {
                 <Link key={p.path} to={p.path} className="card" style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
                   <span className="icon-box"><Icon name={p.icon ?? 'doc'} /></span>
                   <span style={{ display: 'grid', gap: 4 }}>
-                    <h3 style={{ fontSize: 17 }}>{p.title} {p.isNew && <span className="tag tag-new" style={{ verticalAlign: 'middle' }}>Novo</span>}</h3>
+                    <h3 style={{ fontSize: 17 }}>{p.title} {p.isNew && <span className="tag" style={{ verticalAlign: 'middle' }}>Novo</span>}</h3>
                     <p style={{ fontSize: 14 }}>{p.summary}</p>
                   </span>
                 </Link>
@@ -115,7 +118,7 @@ export function ServicosHub() {
 export function EmpresasHub() {
   return (
     <>
-      <Head title="Nossas empresas" summary="A Coprel é uma cooperativa com cinco frentes de negócio. Escolha a que você procura." crumbs={[{ label: 'Nossas empresas' }]} />
+      <Head title="Nossas empresas" summary="Energia, Soluções e Telecom: a Coprel é uma cooperativa com várias frentes de negócio. Escolha a que você procura." crumbs={[{ label: 'Nossas empresas' }]} />
       <div className="wrap" style={{ padding: '40px 24px 72px' }}>
         <div className="grid" style={{ ['--min' as string]: '300px' }}>
           {EMPRESAS_RESUMO.map((e) => (
@@ -139,7 +142,7 @@ export function ListHub({ id }: { id: 'cooperativa' | 'comunidade' }) {
       <Head title={s.label} summary={s.desc + '.'} crumbs={[{ label: s.label }]} />
       <div className="wrap" style={{ padding: '40px 24px 72px' }}>
         <div className="grid" style={{ ['--min' as string]: '260px' }}>
-          {list.map((p) => <Link key={p.path} to={p.path} className="card"><h3>{p.title} {p.isNew && <span className="tag tag-new">Novo</span>}</h3><p>{p.summary}</p></Link>)}
+          {list.map((p) => <Link key={p.path} to={p.path} className="card"><h3>{p.title} {p.isNew && <span className="tag">Novo</span>}</h3><p>{p.summary}</p></Link>)}
         </div>
       </div>
     </>
@@ -157,14 +160,13 @@ export function Noticias() {
         </div>
         <div className="grid" style={{ ['--min' as string]: '270px' }}>
           {noticias.filter((n) => f === 'Tudo' || n.tipo === f).map((n) => (
-            <article key={n.slug} className="card" style={{ padding: 14 }}>
-              <div className="media">[{n.tipo === 'Notícia' ? 'Foto' : n.tipo === 'Coprel TV' ? 'Vídeo' : 'Player Spotify'}]</div>
+            <a key={n.slug} href={n.href} target="_blank" rel="noreferrer" className="card" style={{ padding: 14 }}>
+              <div className="media">{n.thumb ? <img src={n.thumb} alt="" loading="lazy" /> : <span>[{n.tipo === 'CoprelCast' ? 'Player Spotify' : 'foto da notícia'}]</span>}</div>
               <div style={{ padding: '8px 6px 4px', display: 'grid', gap: 6 }}>
                 <span className="eyebrow" style={{ fontSize: 12 }}>{n.tipo} · {n.tag}</span>
-                <h2 style={{ fontSize: 18, color: 'var(--ink)' }}>{n.titulo}</h2>
-                <p style={{ fontSize: 14, color: 'var(--muted)' }}>{n.resumo}</p>
+                <h2 style={{ fontSize: 18 }}>{n.titulo}</h2>
               </div>
-            </article>
+            </a>
           ))}
         </div>
         <p style={{ marginTop: 24 }}><Link to="/noticias/informativos">Informativo impresso e de rádio</Link></p>
@@ -225,7 +227,7 @@ export function MapaDoSite() {
                   <td>{SECTION_LABEL[p.section].label}</td>
                   <th scope="row" style={{ background: 'none', fontWeight: 600, whiteSpace: 'normal' }}><Link to={p.path}>{p.title}</Link></th>
                   <td><code style={{ fontSize: 13 }}>{p.path}</code></td>
-                  <td className="legacy">{p.isNew && !p.legacy?.length ? <span className="tag tag-new">Página nova</span> : <div style={{ display: 'grid', gap: 4 }}>{p.legacy!.map((l) => <code key={l}>{l}</code>)}</div>}{p.isNew && p.legacy?.length ? <div style={{ marginTop: 6 }}><span className="tag tag-new">Reformulada</span></div> : null}</td>
+                  <td className="legacy">{p.isNew && !p.legacy?.length ? <span className="tag">Página nova</span> : <div style={{ display: 'grid', gap: 4 }}>{p.legacy!.map((l) => <code key={l}>{l}</code>)}</div>}{p.isNew && p.legacy?.length ? <div style={{ marginTop: 6 }}><span className="tag">Reformulada</span></div> : null}</td>
                 </tr>
               ))}
             </tbody>
@@ -244,5 +246,75 @@ export function NotFound() {
       <p className="lead">O endereço <code>{pathname}</code> não existe nesta proposta.</p>
       <p style={{ marginTop: 20 }}><Link to="/" className="btn btn-primary">Voltar ao início</Link> <Link to="/busca" className="btn btn-secondary">Buscar</Link></p>
     </div>
+  )
+}
+
+const SINDICATOS = ['Água Santa', 'Alto Alegre', 'Boa Vista do Cadeado', 'Boa Vista do Incra', 'Camargo', 'Campos Borges', 'Caseiros', 'Charrua', 'Ciríaco', 'Colorado', 'Condor', 'Cruz Alta', 'David Canabarro', 'Ernestina', 'Espumoso', 'Fortaleza dos Valos', 'Ibiaçá', 'Ibiraiaras', 'Ibirapuitã', 'Ibirubá', 'Jacuizinho', 'Jari', 'Jóia', 'Lagoão', 'Marau', 'Montauri', 'Muliterno', 'Não-Me-Toque', 'Panambi', 'Passo Fundo', 'Pejuçara', 'Pontão', 'Quinze de Novembro', 'Ronda Alta', 'Saldanha Marinho', 'Salto do Jacuí', 'Santa Bárbara do Sul', 'Santo Antônio do Palma', 'Selbach', 'Sertão', 'Soledade', 'Tapejara', 'Tapera', 'Tunas', 'Tupanciretã', 'Vanini', 'Victor Graeff', 'Vila Lângaro', 'Vila Maria']
+
+const CORRESP: string[][] = [
+  ['Ibirubá', 'Sicredi Ibirubá', 'Av. Sete de Setembro, 925, Centro'],
+  ['Ibirubá', 'Lotérica Sorte Sua', 'Rua General Osório, 1055'],
+  ['Ibirubá', 'Lotérica Minha Sorte', 'R. General Osório, 1290, Centro'],
+  ['Cruz Alta', 'Organizações Lotéricas Tupy', 'R. Presidente Vargas, 739, Centro'],
+  ['Espumoso', 'Sicredi Espumoso', 'Av. Ângelo Macalós, 383, Centro'],
+  ['Marau', 'Sicredi Marau', 'Av. Júlio Borella, 948, Centro'],
+  ['Não-Me-Toque', 'Sicredi Não-Me-Toque', 'Av. Alto Jacuí, 528, Sala 1, Centro'],
+  ['Panambi', 'Sicredi Panambi', 'R. Barão do Rio Branco, 1123, Centro'],
+  ['Passo Fundo', 'Sicredi Passo Fundo', 'R. General Neto, 150, Centro'],
+  ['Passo Fundo', 'Cresol Passo Fundo', 'Rua Coronel Chicuta, 575, Sala 201'],
+  ['Soledade', 'Sicredi Soledade', 'Largo da Matriz, 33, Centro'],
+  ['Tapejara', 'Sicredi de Tapejara', 'R. do Comércio, 1101, Centro'],
+  ['Tupanciretã', 'Sicredi Tupanciretã', 'Av. Padre Roque Gonzales, s/n, Centro'],
+]
+
+export function Locais() {
+  const [q, setQ] = useState('')
+  const [aba, setAba] = useState<'presencial' | 'correspondentes' | 'sindicatos'>('presencial')
+  const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const f = (rows: string[][]) => rows.filter((r) => !q || norm(r[0]).includes(norm(q)))
+  return (
+    <>
+      <Head title="Locais de atendimento" summary="Sede da Coprel, sindicatos parceiros e correspondentes bancários para pagar a fatura." crumbs={[{ label: 'Atendimento', to: '/atendimento' }, { label: 'Locais de atendimento' }]} eyebrow="Atendimento" />
+      <div className="wrap page-body" style={{ gridTemplateColumns: '1fr' }}>
+        <div className="blocks">
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center', justifyContent: 'space-between' }}>
+            <div className="tabs" role="tablist" aria-label="Tipo de local">
+              <button role="tab" aria-selected={aba === 'presencial'} onClick={() => setAba('presencial')}>Atendimento presencial</button>
+              <button role="tab" aria-selected={aba === 'correspondentes'} onClick={() => setAba('correspondentes')}>Onde pagar a fatura</button>
+              <button role="tab" aria-selected={aba === 'sindicatos'} onClick={() => setAba('sindicatos')}>Sindicatos parceiros</button>
+            </div>
+            <div className="search" style={{ flex: '0 1 340px' }}>
+              <label htmlFor="cid" className="sr-only">Filtrar por município</label>
+              <input id="cid" type="search" placeholder="Filtrar por município" value={q} onChange={(e) => setQ(e.target.value)} />
+            </div>
+          </div>
+          {aba === 'presencial' && (
+            <section>
+              <h2>Atendimento presencial</h2>
+              <p style={{ marginTop: 8 }}>Transferência de titularidade, Auxílio Pecúlio e outros serviços. STR: Sindicato dos Trabalhadores Rurais.</p>
+              <div className="tbl-wrap"><table><thead><tr><th scope="col">Município</th><th scope="col">Local</th><th scope="col">Endereço</th><th scope="col">Telefone</th><th scope="col">Horário</th></tr></thead>
+                <tbody>{f(PRESENCIAL).map((r, i) => <tr key={i}><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>[horário]</td></tr>)}</tbody></table></div>
+              <p className="note">Proposta: incluir o horário de cada local (exigência da REN 1.000) e um mapa.</p>
+            </section>
+          )}
+          {aba === 'correspondentes' && (
+            <section>
+              <h2>Onde pagar a fatura</h2>
+              <p style={{ marginTop: 8 }}>Agências Sicredi, Cresol, Banrisul e Bradesco, lotéricas, farmácias e comércios parceiros em mais de 90 municípios. Exemplos:</p>
+              <div className="tbl-wrap"><table><thead><tr><th scope="col">Município</th><th scope="col">Correspondente</th><th scope="col">Endereço</th></tr></thead>
+                <tbody>{f(CORRESP).map((r, i) => <tr key={i}><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table></div>
+              <p className="note">Na versão final entra a lista completa (cerca de 190 locais) do site atual.</p>
+            </section>
+          )}
+          {aba === 'sindicatos' && (
+            <section>
+              <h2>Sindicatos parceiros</h2>
+              <p style={{ marginTop: 8 }}>A parceria com os Sindicatos dos Trabalhadores Rurais e Sindicatos Rurais deixa a Coprel mais perto de você. Escolha o mais próximo.</p>
+              <ul className="ul" style={{ columns: '3 200px', display: 'block' }}>{SINDICATOS.filter((c) => !q || norm(c).includes(norm(q))).map((c) => <li key={c} style={{ breakInside: 'avoid', marginBottom: 8 }}>{c}</li>)}</ul>
+            </section>
+          )}
+        </div>
+      </div>
+    </>
   )
 }

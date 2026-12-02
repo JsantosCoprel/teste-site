@@ -4,11 +4,11 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './styles.css'
 import { Layout } from './components/Layout'
 import { Home } from './pages/Home'
-import { Busca, EmpresasHub, ListHub, MapaDoSite, NotFound, Noticias, PageView, ServicosHub } from './pages/Pages'
+import { Busca, EmpresasHub, Locais, ListHub, MapaDoSite, NotFound, Noticias, PageView, ServicosHub } from './pages/Pages'
 import { Proposta } from './pages/Proposta'
 import { allPages } from './data/site'
 
-const custom = new Set(['/noticias'])
+const custom = new Set(['/noticias', '/atendimento/locais'])
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -22,6 +22,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/comunidade" element={<ListHub id="comunidade" />} />
           <Route path="/noticias" element={<Noticias />} />
           <Route path="/busca" element={<Busca />} />
+          <Route path="/atendimento/locais" element={<Locais />} />
           <Route path="/mapa-do-site" element={<MapaDoSite />} />
           <Route path="/proposta" element={<Proposta />} />
           {allPages.filter((p) => !custom.has(p.path)).map((p) => <Route key={p.path} path={p.path} element={<PageView page={p} />} />)}

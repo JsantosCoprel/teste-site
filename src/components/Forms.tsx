@@ -47,12 +47,25 @@ const FORMS: Record<FormId, { title: string; desc: string; fields: F[]; submit: 
     ],
   },
   solucoes: {
-    title: 'Fale com a Coprel Soluções', desc: 'Conte o que você precisa. Um especialista retorna em até [x] dias úteis.', submit: 'Enviar',
-    fields: [...empresa, { label: 'Serviço de interesse', type: 'select', options: ['Operação e manutenção de usinas', 'Manutenção industrial', 'Outro'], required: true }, { label: 'Mensagem', type: 'textarea', full: true }],
+    title: 'Contrate a Coprel Soluções', desc: 'Conte o que você precisa e um especialista retorna.', submit: 'Enviar mensagem',
+    fields: [{ label: 'Nome', required: true }, { label: 'Cidade', required: true }, { label: 'Telefone', type: 'tel', required: true }, { label: 'E-mail', type: 'email', required: true }, { label: 'Interesse', type: 'select', options: ['O&M de usinas', 'Instalações industriais'], required: true }, { label: 'Área', required: true }, { label: 'Mensagem', type: 'textarea', required: true, full: true }],
   },
   'fale-conosco': {
-    title: 'Envie sua mensagem', desc: 'Para emergências, ligue 116.', submit: 'Enviar mensagem',
-    fields: [...pessoa, { label: 'Código da UC (se tiver)' }, { label: 'Assunto', type: 'select', options: ['Fatura', 'Falta de energia', 'Ligação', 'Elogio', 'Sugestão', 'Outro'], required: true }, { label: 'Mensagem', type: 'textarea', required: true, full: true }],
+    title: 'Envie sua mensagem', desc: 'A Coprel pode confirmar sua identidade antes de responder.', submit: 'Enviar mensagem',
+    fields: [
+      { label: 'Nome', required: true }, { label: 'Número da matrícula' }, { label: 'E-mail', type: 'email', required: true }, { label: 'Telefone', type: 'tel', required: true },
+      { label: 'Cidade', required: true }, { label: 'Endereço', required: true },
+      { label: 'Motivo do contato', type: 'select', required: true, options: ['Selecione', 'Elogio', 'Financeiro', 'Fornecedores (cadastro)', 'Fornecedores (ofertas de compra e venda)', 'Imprensa e Marketing', 'Informação', 'Reclamação', 'Solicitação ou pedido de serviço', 'Solicitações relacionadas aos meus dados pessoais', 'Sugestão'] },
+      { label: 'Assunto', required: true }, { label: 'Mensagem', type: 'textarea', required: true, full: true },
+    ],
+  },
+  comercializacao: {
+    title: 'Fale com a Coprel Comercialização', desc: 'Conte sobre a sua empresa e receba uma análise para migrar ao mercado livre.', submit: 'Quero uma análise',
+    fields: [{ label: 'Nome', required: true }, { label: 'Empresa', required: true }, { label: 'Cidade', required: true }, { label: 'Telefone', type: 'tel', required: true }, { label: 'E-mail', type: 'email', required: true }, { label: 'Valor médio mensal da fatura (R$)', type: 'number' }],
+  },
+  historias: {
+    title: 'Conte a sua história com a Coprel', desc: 'Relatos, fotos e documentos ajudam a preservar a memória da cooperativa.', submit: 'Enviar história',
+    fields: [{ label: 'Nome', required: true }, { label: 'Cidade', required: true }, { label: 'Telefone ou e-mail', required: true }, { label: 'Sua história', type: 'textarea', required: true, full: true }, { label: 'Fotos ou documentos (opcional)', type: 'file', full: true }],
   },
   ouvidoria: {
     title: 'Registrar na Ouvidoria', desc: 'Informe o protocolo do atendimento anterior.', submit: 'Registrar',
@@ -71,8 +84,8 @@ const FORMS: Record<FormId, { title: string; desc: string; fields: F[]; submit: 
     fields: [{ label: 'Cidade', required: true }, { label: 'Endereço ou ponto de referência', required: true }, { label: 'O que está acontecendo', type: 'textarea', required: true, full: true }, { label: 'Foto (opcional)', type: 'file' }],
   },
   leitura: {
-    title: 'Enviar foto do medidor', desc: 'Foto nítida, com todos os números visíveis.', submit: 'Enviar leitura',
-    fields: [{ label: 'Código da UC', required: true }, { label: 'Leitura (números do visor)', type: 'number', required: true }, { label: 'Foto do medidor', type: 'file', required: true }],
+    title: 'Registrar leitura', desc: 'Envie apenas os dados necessários. Não envie dados sensíveis (LGPD).', submit: 'Enviar leitura',
+    fields: [{ label: 'CPF, matrícula ou número do medidor', required: true }, { label: 'Tipo de unidade', type: 'select', options: ['Residência', 'Galpão', 'Oficina', 'Tambo de leite', 'Outro'], required: true }, { label: 'Leitura do medidor', type: 'number', required: true }, { label: 'Foto do medidor (opcional)', type: 'file' }],
   },
 }
 
