@@ -1,0 +1,43 @@
+# Coprel
+
+> Site da Coprel, cooperativa de energia de Ibirubá (RS), fundada em 1968. Reúne os serviços de energia para cooperantes (fatura, falta de energia, ligação nova, geração distribuída), as empresas do grupo (Coprel Energia, Coprel Soluções e Coprel Telecom) e as informações da cooperativa. Este endereço é um protótipo da proposta do novo site.
+
+Atendimento gratuito 24 horas: 116, 0800 116 0116 e 0800 051 3196. WhatsApp: 0800 701 3196. Em caso de emergência com a rede elétrica, ligue 116.
+
+## Serviços para o cooperante
+
+- [Todos os serviços](https://teste-site-eight-sigma.vercel.app/servicos): serviços agrupados pela situação do cliente
+- [2ª via da fatura](https://teste-site-eight-sigma.vercel.app/servicos/segunda-via): como emitir a segunda via pelo WhatsApp ou pelo Discoprel
+- [Estou sem energia](https://teste-site-eight-sigma.vercel.app/servicos/falta-de-energia): como avisar a falta de energia
+- [Desligamentos programados](https://teste-site-eight-sigma.vercel.app/servicos/desligamentos-programados): agenda por município
+- [Nova ligação de energia](https://teste-site-eight-sigma.vercel.app/servicos/nova-ligacao): pedido para pessoa física ou jurídica
+- [Geração distribuída](https://teste-site-eight-sigma.vercel.app/servicos/geracao-distribuida): conexão de usinas solares e outras fontes
+- [Tarifas de energia](https://teste-site-eight-sigma.vercel.app/servicos/tarifas): valores homologados pela ANEEL
+- [Bandeiras tarifárias](https://teste-site-eight-sigma.vercel.app/servicos/tarifas/bandeiras)
+- [Tarifa Social](https://teste-site-eight-sigma.vercel.app/servicos/tarifas/tarifa-social)
+- [Direitos e deveres do cooperante](https://teste-site-eight-sigma.vercel.app/servicos/direitos-e-deveres)
+
+## Para empresas
+
+- [Para sua empresa](https://teste-site-eight-sigma.vercel.app/para-sua-empresa): mercado livre de energia, Grupo A, O&M de usinas e projetos
+- [Comercialização de energia](https://teste-site-eight-sigma.vercel.app/empresas/comercializacao)
+- [Coprel Soluções](https://teste-site-eight-sigma.vercel.app/empresas/solucoes)
+
+## Atendimento
+
+- [Canais de atendimento](https://teste-site-eight-sigma.vercel.app/atendimento)
+- [Locais de atendimento](https://teste-site-eight-sigma.vercel.app/atendimento/locais): endereços e horários por município
+- [Ouvidoria](https://teste-site-eight-sigma.vercel.app/atendimento/ouvidoria)
+- [Dúvidas frequentes](https://teste-site-eight-sigma.vercel.app/atendimento/duvidas-frequentes)
+
+## A cooperativa
+
+- [Quem somos](https://teste-site-eight-sigma.vercel.app/cooperativa/quem-somos)
+- [Governança](https://teste-site-eight-sigma.vercel.app/cooperativa/governanca)
+- [Transparência](https://teste-site-eight-sigma.vercel.app/cooperativa/transparencia)
+
+## Optional
+
+- [Mapa do site](https://teste-site-eight-sigma.vercel.app/mapa-do-site): todas as páginas e o que cada uma substitui no site atual
+- [Política de privacidade](https://teste-site-eight-sigma.vercel.app/privacidade)
+- [Acessibilidade](https://teste-site-eight-sigma.vercel.app/acessibilidade)

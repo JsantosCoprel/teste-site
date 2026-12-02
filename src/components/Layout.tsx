@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { CONTATOS, EMPRESAS_RESUMO, EMPRESA_ATALHOS, SERVICE_GROUPS_INFO, allPages, cooperativa, comunidade } from '../data/site'
+import { CONTATOS, EMPRESAS_RESUMO, EMPRESA_ATALHOS, SECTIONS, SERVICE_GROUPS_INFO, allPages, cooperativa, comunidade, findPage } from '../data/site'
 import { A11yWidget, BrandStrip, CookieBanner, Nps } from './Extras'
 import { Icon, Logo, SocialIcon } from './Icon'
 
@@ -257,9 +257,40 @@ function useTableLabels() {
   }, [])
 }
 
+const EXTRA_META: Record<string, [string, string]> = {
+  '/': ['Coprel | Cooperativa de Energia', 'Coprel, cooperativa de energia do RS. Segunda via da fatura, falta de energia, ligação nova, geração distribuída, tarifas e atendimento 24h pelo 116.'],
+  '/para-sua-empresa': ['Para sua empresa', 'Mercado livre de energia, Grupo A, O&M de usinas, geração distribuída e projetos para empresas e produtores rurais.'],
+  '/atendimento/locais': ['Locais de atendimento', 'Endereços e horários das unidades de atendimento, correspondentes e sindicatos parceiros da Coprel por município.'],
+  '/mapa-do-site': ['Mapa do site', 'Todas as páginas do site da Coprel e o endereço que cada uma substitui no site atual.'],
+  '/proposta': ['Proposta do novo site', 'Análise do site atual da Coprel e proposta de nova organização, com conformidade à REN ANEEL 1.000, LBI e LGPD.'],
+  '/busca': ['Busca', 'Busque serviços e informações no site da Coprel.'],
+}
+
+/** Título e descrição de cada página para buscadores e compartilhamento */
+function useMeta(pathname: string) {
+  useEffect(() => {
+    const p = findPage(pathname)
+    const sec = SECTIONS.find((x) => x.path === pathname)
+    const [t, d] = EXTRA_META[pathname] ?? (p ? [p.title, p.summary] : sec ? [sec.label, sec.desc] : ['Página não encontrada', 'A página procurada não existe no site da Coprel.'])
+    document.title = pathname === '/' ? t : `${t} | Coprel`
+    const set = (sel: string, attr: string, key: string, val: string) => {
+      let el = document.head.querySelector<HTMLMetaElement>(sel)
+      if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el) }
+      el.content = val
+    }
+    set('meta[name="description"]', 'name', 'description', d)
+    set('meta[property="og:title"]', 'property', 'og:title', document.title)
+    set('meta[property="og:description"]', 'property', 'og:description', d)
+    let can = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!can) { can = document.createElement('link'); can.rel = 'canonical'; document.head.appendChild(can) }
+    can.href = location.origin + pathname
+  }, [pathname])
+}
+
 export function Layout() {
   const { pathname, hash } = useLocation()
   useTableLabels()
+  useMeta(pathname)
   useEffect(() => {
     if (hash) { setTimeout(() => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: 'smooth' }), 60) }
     else window.scrollTo(0, 0)

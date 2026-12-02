@@ -1,0 +1,7 @@
+# Coprel - prototipo do novo site
+# No lancamento em coprel.com.br, troque o endereco do sitemap pelo dominio oficial.
+User-agent: *
+Allow: /
+Disallow: /busca
+
+Sitemap: https://teste-site-eight-sigma.vercel.app/sitemap.xml
