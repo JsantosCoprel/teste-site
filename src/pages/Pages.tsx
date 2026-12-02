@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { CONTATOS, EMPRESAS_RESUMO, PRESENCIAL, SECTION_BG, SECTIONS, SERVICE_GROUPS, allPages, cooperativa, comunidade, noticias } from '../data/site'
+import { CONTATOS, EMPRESAS_RESUMO, EMPRESA_ATALHOS, PRESENCIAL, SECTION_BG, SECTIONS, SERVICE_GROUPS_INFO, allPages, cooperativa, comunidade, noticias } from '../data/site'
 import type { Page, SectionId } from '../data/types'
 import { Blocks } from '../components/Blocks'
 import { Icon } from '../components/Icon'
+import { SmartLink } from '../components/Layout'
 
 const SECTION_LABEL: Record<SectionId, { label: string; path: string }> = {
   servicos: { label: 'Serviços', path: '/servicos' },
@@ -26,15 +27,15 @@ export function Crumbs({ items }: { items: { label: string; to?: string }[] }) {
   )
 }
 
-function Head({ title, summary, crumbs, eyebrow, tags, hero }: { title: string; summary: string; crumbs: { label: string; to?: string }[]; eyebrow?: string; tags?: React.ReactNode; hero?: string }) {
+function Head({ title, summary, crumbs, eyebrow, tags, hero, icon }: { title: string; summary: string; crumbs: { label: string; to?: string }[]; eyebrow?: string; tags?: React.ReactNode; hero?: string; icon?: string }) {
   return (
-    <div className={`phead ${hero ? 'has-bg' : ''}`} style={hero ? { backgroundImage: `linear-gradient(90deg, rgba(27,20,100,.96) 0%, rgba(27,20,100,.82) 45%, rgba(27,20,100,.35) 100%), url("${hero}")` } : undefined}>
+    <div className={`phead ${hero ? 'has-bg' : 'svc'}`} style={hero ? { backgroundImage: `linear-gradient(90deg, rgba(27,20,100,.96) 0%, rgba(27,20,100,.82) 45%, rgba(27,20,100,.35) 100%), url("${hero}")` } : undefined}>
       <div className="wrap">
         <Crumbs items={crumbs} />
         <div className="inner">
           <div>
             {eyebrow && <div className="eyebrow">{eyebrow}</div>}
-            <h1>{title}</h1>
+            {icon ? <h1 className="title-pill"><span className="icon-box"><Icon name={icon} size={28} /></span>{title}</h1> : <h1>{title}</h1>}
             <p className="lead">{summary}</p>
             {tags && <div className="row" style={{ marginTop: 14, gap: 8 }}>{tags}</div>}
           </div>
@@ -55,7 +56,7 @@ export function PageView({ page }: { page: Page }) {
   return (
     <>
       <Head title={page.title} summary={page.summary} crumbs={crumbs} eyebrow={page.group ?? sec.label}
-        tags={page.isNew ? <span className="tag">Página nova na proposta</span> : undefined} hero={page.hero} />
+        tags={page.isNew ? <span className="tag">Página nova na proposta</span> : undefined} hero={page.hero} icon={page.kind === 'service' || page.section === 'servicos' ? page.icon : undefined} />
       <div className="wrap page-body">
         <Blocks blocks={page.blocks} />
         <aside className="aside" aria-label="Informações complementares">
@@ -89,26 +90,66 @@ export function PageView({ page }: { page: Page }) {
 export const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 export function ServicosHub() {
+  const [q, setQ] = useState('')
+  const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   return (
     <>
-      <Head title="Serviços" summary="Tudo o que o cooperante resolve com a Coprel, organizado por assunto." crumbs={[{ label: 'Serviços' }]} hero={SECTION_BG.servicos} />
-      <div className="wrap" style={{ padding: '40px 24px 72px', display: 'grid', gap: 48 }}>
-        {SERVICE_GROUPS.map((g) => (
-          <section key={g} id={slug(g)} aria-labelledby={`g-${slug(g)}`}>
-            <h2 id={`g-${slug(g)}`} style={{ fontSize: 24, marginBottom: 16 }}>{g}</h2>
-            <div className="grid" style={{ ['--min' as string]: '260px' }}>
-              {allPages.filter((p) => p.group === g).map((p) => (
-                <Link key={p.path} to={p.path} className="card" style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
-                  <span className="icon-box"><Icon name={p.icon ?? 'doc'} /></span>
-                  <span style={{ display: 'grid', gap: 4 }}>
-                    <h3 style={{ fontSize: 17 }}>{p.title} {p.isNew && <span className="tag" style={{ verticalAlign: 'middle' }}>Novo</span>}</h3>
-                    <p style={{ fontSize: 14 }}>{p.summary}</p>
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        ))}
+      <Head title="Serviços" summary="Resolva as questões do seu dia a dia. Os serviços estão organizados pela situação que você está vivendo." crumbs={[{ label: 'Serviços' }]} />
+      <div className="wrap" style={{ padding: '36px 24px 72px', display: 'grid', gap: 36 }}>
+        <div className="search" style={{ maxWidth: 560 }}>
+          <label htmlFor="fs" className="sr-only">Filtrar serviços</label>
+          <input id="fs" type="search" placeholder="Filtrar serviços: ex. fatura, mudança, solar" value={q} onChange={(e) => setQ(e.target.value)} />
+        </div>
+        {SERVICE_GROUPS_INFO.map((g) => {
+          const items = g.paths.map((path) => allPages.find((p) => p.path === path)!).filter((p) => p && (!q || norm(p.title + ' ' + p.summary + ' ' + g.name).includes(norm(q))))
+          if (!items.length) return null
+          return (
+            <section key={g.name} id={slug(g.name)} className="grp" aria-labelledby={`g-${slug(g.name)}`}>
+              <div className="grp-h"><span className="icon-box"><Icon name={g.icon} /></span><div><h2 id={`g-${slug(g.name)}`} style={{ fontSize: 26 }}>{g.name}</h2><p>{g.desc}</p></div></div>
+              <div className="grid" style={{ ['--min' as string]: '280px', gap: 10 }}>
+                {items.map((p) => (
+                  <Link key={p.path} to={p.path} className="svc-link">
+                    <span>{p.title} {p.isNew && <span className="tag">Novo</span>}<small>{p.summary}</small></span>
+                    <Icon name="direita" size={20} />
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )
+        })}
+        <section className="cta" aria-labelledby="h-emp-cta">
+          <h2 id="h-emp-cta">É empresa ou indústria?</h2>
+          <p>Mercado livre de energia, Grupo A, operação e manutenção de usinas e homologação de fornecedores.</p>
+          <div className="btns"><Link to="/para-sua-empresa" className="btn btn-lime">Ver serviços para empresas</Link></div>
+        </section>
+      </div>
+    </>
+  )
+}
+
+export function ParaSuaEmpresa() {
+  return (
+    <>
+      <Head title="Para sua empresa" summary="Energia, operação e manutenção, mercado livre e conexão para empresas, indústrias e produtores rurais de maior porte." crumbs={[{ label: 'Para sua empresa' }]} hero={SECTION_BG.empresas} />
+      <div className="wrap" style={{ padding: '40px 24px 72px', display: 'grid', gap: 40 }}>
+        <div className="grid" style={{ ['--min' as string]: '260px' }}>
+          {EMPRESA_ATALHOS.map((a) => (
+            <SmartLink key={a.href} href={a.href} className="card" >
+              <span className="icon-box"><Icon name={a.icon} /></span>
+              <h3>{a.title}</h3>
+              <p>{a.desc}</p>
+            </SmartLink>
+          ))}
+        </div>
+        <section className="cta">
+          <h2>Atendimento para empresas</h2>
+          <p>Para ligação nova, aumento de carga e contratos do Grupo A, fale com o Discoprel ou com o comercial.</p>
+          <div className="btns">
+            <a className="btn btn-lime" href={CONTATOS.whatsappLink}>WhatsApp 0800 701 3196</a>
+            <Link className="btn btn-ghost-light" to="/servicos/nova-ligacao">Ligação nova (PJ)</Link>
+            <a className="btn btn-ghost-light" href="mailto:comercial@coprel.com.br">comercial@coprel.com.br</a>
+          </div>
+        </section>
       </div>
     </>
   )

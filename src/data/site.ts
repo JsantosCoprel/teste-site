@@ -775,7 +775,7 @@ export const SECTIONS: { id: SectionId; label: string; path: string; desc: strin
   { id: 'noticias', label: 'Notícias', path: '/noticias', desc: 'Notícias, Coprel TV e CoprelCast' },
 ]
 
-export const SERVICE_GROUPS = ['Fatura e pagamento', 'Falta de energia', 'Ligação e cadastro', 'Projetos e geração', 'Rede e segurança', 'Tarifas e direitos']
+export const SERVICE_GROUPS = ['Estou sem energia', 'Minha fatura', 'Vou me mudar', 'Meu cadastro', 'Projetos e geração', 'Segurança e rede']
 
 export const EMPRESAS_RESUMO = [
   { nome: 'Coprel Energia', publico: 'Distribuição, geração e comercialização', desc: 'Energia que liga você ao futuro, desde 1968.', path: '/empresas/coprel-energia', logo: U('Assets/css/logotipia/logo-coprel-energia-padrao.svg'), cor: '#1B1464' },
@@ -784,7 +784,7 @@ export const EMPRESAS_RESUMO = [
   { nome: 'Coprel Telecom', publico: 'Casa e empresa', desc: 'Internet fibra, TV, móvel e telefone na sua cidade.', path: '/empresas/telecom', logo: U('Assets/css/logotipia/logo-telecom.svg'), cor: '#00B5BD' },
 ]
 
-export const TOP_TAREFAS = ['/servicos/segunda-via', '/servicos/informar-leitura', '/servicos/nova-ligacao', '/servicos/falta-de-energia', '/servicos/atualizacao-cadastral', '/servicos/projetos-particulares']
+export const TOP_TAREFAS = ['/servicos/segunda-via', '/servicos/falta-de-energia', '/servicos/informar-leitura', '/servicos/nova-ligacao', '/servicos/desligamentos-programados', '/servicos/atualizacao-cadastral']
 
 export const BANNERS = [
   { src: U('_uploads/ad41b62d-4392-4dfb-9d47-cb6a27142664.jpeg'), alt: 'Registre a leitura de energia com uma foto pelo WhatsApp', href: CONTATOS.whatsappLink },
@@ -793,13 +793,13 @@ export const BANNERS = [
 
 /** Foto padrão do banner de cada seção (arquivos do site atual) */
 export const SECTION_BG: Record<SectionId, string> = {
-  servicos: U('Assets/img/Paginas-Fixas/Energia/energia_distribuicao_01.webp'),
+  servicos: '',
   empresas: U('Assets/img/Paginas-Fixas/Energia/energia_geracao_01.webp'),
   cooperativa: U('Assets/img/Paginas-Fixas/Energia/energia_comercializacao_02.webp'),
   comunidade: U('_uploads/Conteudo/MAIS%20ENERGIA%201.png'),
   noticias: U('Assets/img/Paginas-Fixas/Energia/energia_comercializacao_01.webp'),
-  atendimento: U('Assets/img/Paginas-Fixas/Energia/energia_distribuicao_01.webp'),
-  institucional: U('Assets/img/Paginas-Fixas/Energia/energia_comercializacao_02.webp'),
+  atendimento: '',
+  institucional: '',
 }
 
 /** Fotos específicas por página */
@@ -809,15 +809,42 @@ const HERO: Record<string, string> = {
   '/empresas/solucoes/operacao-e-manutencao-de-usinas': U('_uploads/Conteudo/pchforquilhaok.png'),
   '/empresas/solucoes/usinas-atendidas': U('_uploads/Conteudo/pchstoantoniook.png'),
   '/empresas/distribuicao/subestacoes': U('Assets/img/Paginas-Fixas/Energia/energia_distribuicao_01.webp'),
-  '/servicos/geracao-distribuida': U('_uploads/Conteudo/cghmirimok.png'),
-  '/servicos/normas-tecnicas': U('_uploads/Conteudo/_thumbs/imagensrevitalizacao/imagens%20webp/RIC-MT.webp'),
-  '/servicos/tarifas/bandeiras': U('_uploads/Conteudo/_thumbs/imagensrevitalizacao/imagens%20webp/bandeira%20verde.webp'),
-  '/servicos/novo-codigo-uc': U('_uploads/Conteudo/mudancaUCok.png'),
-  '/servicos/informar-leitura': U('_uploads/ad41b62d-4392-4dfb-9d47-cb6a27142664.jpeg'),
   '/comunidade/fundo-mais-energia': U('_uploads/Conteudo/MAIS%20ENERGIA%201.png'),
   '/cooperativa/mascotes': U('_uploads/Conteudo/V3-Coprelitos.png'),
   '/cooperativa/nossa-historia': U('_uploads/Conteudo/cghpinheirinhook.png'),
 }
-for (const p of allPages) if (!p.hero) p.hero = HERO[p.path] ?? SECTION_BG[p.section]
+for (const p of allPages) {
+  if (p.section === 'servicos' || p.section === 'atendimento' || p.section === 'institucional') p.hero = undefined
+  else if (!p.hero) p.hero = HERO[p.path] ?? (SECTION_BG[p.section] || undefined)
+}
+
+/* Grupos de serviço pela situação do cooperante (padrão inspirado em boas práticas do setor) */
+export const SERVICE_GROUPS_INFO: { name: string; icon: string; desc: string; paths: string[] }[] = [
+  { name: 'Estou sem energia', icon: 'raio', desc: 'Falta de luz, desligamentos e religação', paths: ['/servicos/falta-de-energia', '/servicos/desligamentos-programados', '/servicos/religar-energia', '/servicos/troca-de-disjuntor', '/servicos/ressarcimento-de-danos'] },
+  { name: 'Minha fatura', icon: 'fatura', desc: '2ª via, pagamento, tarifas e descontos', paths: ['/servicos/segunda-via', '/servicos/debito-automatico', '/servicos/entenda-sua-conta', '/servicos/tarifas', '/servicos/tarifas/bandeiras', '/servicos/tarifas/tarifa-social', '/servicos/simulador-de-consumo'] },
+  { name: 'Vou me mudar', icon: 'troca', desc: 'Ligação nova, troca de titular e desligamento', paths: ['/servicos/nova-ligacao', '/servicos/transferencia-de-titularidade', '/servicos/desligar-energia'] },
+  { name: 'Meu cadastro', icon: 'pessoa', desc: 'Dados, leitura, código da UC e direitos', paths: ['/servicos/atualizacao-cadastral', '/servicos/informar-leitura', '/servicos/novo-codigo-uc', '/servicos/direitos-e-deveres'] },
+  { name: 'Projetos e geração', icon: 'sol', desc: 'Geração distribuída, projetos e normas', paths: ['/servicos/geracao-distribuida', '/servicos/projetos-particulares', '/servicos/normas-tecnicas', '/servicos/sistema-de-medicao'] },
+  { name: 'Segurança e rede', icon: 'escudo', desc: 'Iluminação pública, podas e denúncias', paths: ['/servicos/iluminacao-publica', '/servicos/poda-de-arvores', '/servicos/denuncia-de-irregularidade'] },
+]
+for (const g of SERVICE_GROUPS_INFO) for (const path of g.paths) { const pg = allPages.find((p) => p.path === path); if (pg) pg.group = g.name }
+
+/* Para sua empresa */
+export const EMPRESA_ATALHOS = [
+  { title: 'Mercado livre de energia', desc: 'Reduza custos com a Coprel Comercialização', href: '/empresas/comercializacao', icon: 'tarifa' },
+  { title: 'Sistema de medição (Grupo A)', desc: 'Acompanhe geração e consumo', href: '/servicos/sistema-de-medicao', icon: 'grafico' },
+  { title: 'O&M de usinas e subestações', desc: 'Coprel Soluções 24/7', href: '/empresas/solucoes', icon: 'chave' },
+  { title: 'Geração distribuída', desc: 'Conecte sua usina solar', href: '/servicos/geracao-distribuida', icon: 'sol' },
+  { title: 'Projetos e normas técnicas', desc: 'RIC, editais e área do RT', href: '/servicos/normas-tecnicas', icon: 'projeto' },
+  { title: 'Seja um fornecedor', desc: 'Homologação de empresas e materiais', href: '/fornecedores', icon: 'doc' },
+  { title: 'Internet para empresas', desc: 'Coprel Telecom', href: '/empresas/telecom', icon: 'grafico' },
+]
+
+export const MARCAS = [
+  { nome: 'Coprel', href: '/' },
+  { nome: 'Coprel Energia', href: '/empresas/coprel-energia' },
+  { nome: 'Coprel Soluções', href: '/empresas/solucoes' },
+  { nome: 'Coprel Telecom', href: 'https://www.copreltelecom.com.br' },
+]
 
 export const findPage = (path: string) => allPages.find((p) => p.path === path)

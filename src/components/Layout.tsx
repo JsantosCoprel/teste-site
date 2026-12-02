@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { CONTATOS, EMPRESAS_RESUMO, SERVICE_GROUPS, allPages, cooperativa, comunidade } from '../data/site'
+import { CONTATOS, EMPRESAS_RESUMO, EMPRESA_ATALHOS, SERVICE_GROUPS_INFO, allPages, cooperativa, comunidade } from '../data/site'
+import { A11yWidget, BrandStrip, CookieBanner, Nps } from './Extras'
 import { Icon, Logo, SocialIcon } from './Icon'
 
 type MenuId = 'servicos' | 'empresas' | 'cooperativa' | 'comunidade' | null
@@ -28,15 +29,21 @@ const SOCIAIS = [
 function Mega({ id }: { id: Exclude<MenuId, null> }) {
   if (id === 'servicos') {
     return (
-      <div className="wrap">
-        {SERVICE_GROUPS.map((g) => (
-          <div key={g}>
-            <h3>{g}</h3>
+      <div className="wrap mega-svc">
+        {SERVICE_GROUPS_INFO.map((g) => (
+          <div key={g.name}>
+            <h3 className="mega-gh"><span className="mega-ic"><Icon name={g.icon} size={16} /></span>{g.name}</h3>
             <ul>
-              {allPages.filter((p) => p.group === g).map((p) => <li key={p.path}><Link to={p.path}>{p.title}</Link></li>)}
+              {g.paths.map((path) => allPages.find((p) => p.path === path)).filter(Boolean).map((p) => <li key={p!.path}><Link to={p!.path}>{p!.title}</Link></li>)}
             </ul>
           </div>
         ))}
+        <div className="mega-emp">
+          <strong>Para sua empresa:</strong>
+          {EMPRESA_ATALHOS.slice(0, 5).map((a) => <Link key={a.href} to={a.href}>{a.title}</Link>)}
+          <Link to="/para-sua-empresa" className="more">Ver tudo →</Link>
+        </div>
+        <div style={{ gridColumn: '1 / -1' }}><Link to="/servicos" className="btn btn-primary">Ver todos os serviços</Link></div>
       </div>
     )
   }
@@ -94,17 +101,16 @@ function Header() {
 
   return (
     <header>
+      <BrandStrip />
       <div className="topbar"><div className="wrap">
         <span className="row" style={{ gap: '4px 18px' }}>
           <span className="lbl">Atendimento Gratuito 24h:</span>
-          <a href="tel:116"><Icon name="tel" size={15} />116</a>
+          <a href="tel:116" className="keep"><Icon name="tel" size={15} />116</a>
           <a href="tel:08001160116"><Icon name="tel" size={15} />0800 116 0116</a>
           <a href="tel:08000513196"><Icon name="tel" size={15} />0800 051 3196</a>
-          <a href={CONTATOS.whatsappLink}><Icon name="whats" size={15} />0800 701 3196</a>
+          <a href={CONTATOS.whatsappLink} className="keep"><Icon name="whats" size={15} />0800 701 3196</a>
         </span>
         <span className="row">
-          <Link to="/trabalhe-conosco">Trabalhe conosco</Link>
-          <Link to="/fornecedores">Fornecedores</Link>
           <span className="social">{SOCIAIS.map((s) => <a key={s.n} href={s.href} aria-label={s.label}><SocialIcon name={s.n} /></a>)}</span>
         </span>
       </div></div>
@@ -136,7 +142,7 @@ function Header() {
           <NavLink to="/noticias" className="nav-btn">Notícias</NavLink>
           <NavLink to="/atendimento" className="nav-btn">Atendimento</NavLink>
         </nav>
-        <button className="nav-btn menu-toggle" aria-expanded={mobile} onClick={() => setMobile(!mobile)}><Icon name={mobile ? 'fechar' : 'menu'} /> Menu</button>
+        <button className="nav-btn menu-toggle" style={{ justifyContent: 'flex-start' }} aria-expanded={mobile} onClick={() => setMobile(!mobile)}><Icon name={mobile ? 'fechar' : 'menu'} /> Menu</button>
       </div></div>
     </header>
   )
@@ -213,8 +219,11 @@ function Footer() {
 }
 
 export function Layout() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (hash) { setTimeout(() => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: 'smooth' }), 60) }
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
   return (
     <>
       <a href="#conteudo" className="skip">Pular para o conteúdo</a>
@@ -226,7 +235,10 @@ export function Layout() {
       <main id="conteudo" tabIndex={-1}>
         <Outlet />
       </main>
+      <Nps />
       <Footer />
+      <CookieBanner />
+      <A11yWidget />
     </>
   )
 }

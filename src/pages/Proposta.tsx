@@ -36,7 +36,7 @@ export function Proposta() {
   const comLegado = allPages.filter((p) => p.legacy?.length).length
   return (
     <>
-      <div className="phead has-bg" style={{ backgroundImage: `linear-gradient(90deg, rgba(27,20,100,.96) 0%, rgba(27,20,100,.82) 45%, rgba(27,20,100,.35) 100%), url("${SECTION_BG.institucional}")` }}><div className="wrap">
+      <div className="phead has-bg" style={{ backgroundImage: `linear-gradient(90deg, rgba(27,20,100,.96) 0%, rgba(27,20,100,.82) 45%, rgba(27,20,100,.35) 100%), url("${SECTION_BG.cooperativa}")` }}><div className="wrap">
         <Crumbs items={[{ label: 'Análise e proposta' }]} />
         <div className="inner"><div>
           <div className="eyebrow">Proposta de redesign · dezembro de 2026</div>
@@ -75,6 +75,27 @@ export function Proposta() {
               </div>
               <p className="note" style={{ marginTop: 12 }}>Barra superior fixa com emergência, WhatsApp, Trabalhe conosco, Fornecedores e Intranet. Atendimento e Discoprel sempre visíveis.</p>
             </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="h-b">
+          <h2 id="h-b">Referência de mercado: o que trouxemos da Energisa</h2>
+          <p style={{ color: 'var(--muted)', marginTop: 8, maxWidth: 820 }}>Analisamos o site da Energisa, grupo que também reúne várias empresas, para validar as escolhas da proposta.</p>
+          <div className="tbl-wrap">
+            <table>
+              <caption className="sr-only">Boas práticas adotadas</caption>
+              <thead><tr><th scope="col">Prática</th><th scope="col">Como a Energisa faz</th><th scope="col">Na proposta da Coprel</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Marcas fora do menu</th><td>Faixa no topo com as marcas do grupo</td><td>Faixa com Coprel, Coprel Energia, Coprel Soluções e Coprel Telecom</td></tr>
+                <tr><th scope="row">Serviços pela situação</th><td>Estou sem energia, Vou me mudar, Faturas, Meu cadastro</td><td><Link to="/servicos">6 grupos pela situação do cooperante</Link></td></tr>
+                <tr><th scope="row">Separar pessoa e empresa</th><td>Para sua casa e Para sua empresa</td><td>Abas na home e página <Link to="/para-sua-empresa">Para sua empresa</Link></td></tr>
+                <tr><th scope="row">Atalhos logo no topo da home</th><td>Quadro com 6 serviços e abas</td><td>Central de serviços sobre o banner</td></tr>
+                <tr><th scope="row">Cookies com opção de rejeitar</th><td>Rejeitar, Aceitar e Preferências</td><td>Banner de cookies conforme a LGPD</td></tr>
+                <tr><th scope="row">Acessibilidade sempre visível</th><td>Botão fixo de acessibilidade</td><td>Botão com tamanho do texto e alto contraste</td></tr>
+                <tr><th scope="row">Pesquisa de satisfação</th><td>Nota de 0 a 10 no fim da página</td><td>NPS no rodapé, pronto para integrar ao CRM</td></tr>
+                <tr><th scope="row">Páginas de serviço diretas</th><td>Sem banner de foto, título e ação em destaque</td><td>Serviços com cabeçalho simples e ícone; fotos só em empresas, cooperativa e comunidade</td></tr>
+              </tbody>
+            </table>
           </div>
         </section>
 

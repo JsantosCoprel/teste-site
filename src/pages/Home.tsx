@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BANNERS, EMPRESAS_RESUMO, TOP_TAREFAS, findPage, noticias } from '../data/site'
+import { BANNERS, EMPRESAS_RESUMO, EMPRESA_ATALHOS, SERVICE_GROUPS_INFO, TOP_TAREFAS, findPage, noticias } from '../data/site'
+
+const slugify = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 import { Icon } from '../components/Icon'
 
 const CANAL: Record<string, string> = {
@@ -9,7 +11,7 @@ const CANAL: Record<string, string> = {
   '/servicos/nova-ligacao': 'Pessoa física ou jurídica',
   '/servicos/falta-de-energia': 'Ligue 116, 24 horas',
   '/servicos/atualizacao-cadastral': 'Dados e vencimento',
-  '/servicos/projetos-particulares': 'Área do responsável técnico',
+  '/servicos/desligamentos-programados': 'Agenda por município',
 }
 
 function Banner() {
@@ -33,9 +35,10 @@ function Banner() {
 
 export function Home() {
   const [aba, setAba] = useState<'Notícia' | 'Coprel TV'>('Notícia')
+  const [publico, setPublico] = useState<'voce' | 'empresa'>('voce')
   const tarefas = TOP_TAREFAS.map((p) => findPage(p)!)
   const atalhos = [
-    { t: 'Desligamentos programados', d: 'Agenda por município', to: '/servicos/desligamentos-programados' },
+    { t: 'Geração distribuída', d: 'Conecte sua usina solar', to: '/servicos/geracao-distribuida' },
     { t: 'Brique Coprel', d: 'Anúncios de produtos e serviços', to: '/comunidade/brique' },
     { t: 'Fundo Mais Energia', d: 'Apoio para aumentos de carga', to: '/comunidade/fundo-mais-energia' },
     { t: 'Tarifa Social', d: 'Desconto automático pelo CadÚnico', to: '/servicos/tarifas/tarifa-social' },
@@ -54,18 +57,41 @@ export function Home() {
         </div>
       </div>
 
-      <section className="pv" aria-labelledby="h-pv">
-        <div className="wrap">
-          <div className="split" style={{ marginBottom: 0 }}>
-            <h2 id="h-pv">Para você</h2>
-            <Link to="/servicos" className="btn btn-lime">Veja todos os serviços</Link>
+      <section className="wrap" aria-labelledby="h-pv">
+        <div className="hub-box">
+          <h2 id="h-pv" className="sr-only">Resolva as questões do seu dia a dia</h2>
+          <div className="tabs" role="tablist" aria-label="Público">
+            <button role="tab" aria-selected={publico === 'voce'} onClick={() => setPublico('voce')}>Para você</button>
+            <button role="tab" aria-selected={publico === 'empresa'} onClick={() => setPublico('empresa')}>Para sua empresa</button>
           </div>
-          <div className="pv-grid">
-            {tarefas.map((t) => (
-              <Link key={t.path} to={t.path} className="pv-item">
-                <span className="icon-box"><Icon name={t.icon!} /></span>
-                <strong>{t.title}</strong>
-                <small>{CANAL[t.path]}</small>
+          <div className="hub-grid" role="tabpanel">
+            {publico === 'voce'
+              ? tarefas.map((t) => (
+                <Link key={t.path} to={t.path} className="hub-item">
+                  <span className="icon-box" style={{ width: 40, height: 40 }}><Icon name={t.icon!} size={20} /></span>
+                  <span>{t.title}<small style={{ display: 'block', marginTop: 4 }}>{CANAL[t.path]}</small></span>
+                </Link>
+              ))
+              : EMPRESA_ATALHOS.slice(0, 6).map((a) => (
+                <Link key={a.href} to={a.href} className="hub-item">
+                  <span className="icon-box" style={{ width: 40, height: 40 }}><Icon name={a.icon} size={20} /></span>
+                  <span>{a.title}<small style={{ display: 'block', marginTop: 4 }}>{a.desc}</small></span>
+                </Link>
+              ))}
+            <Link to={publico === 'voce' ? '/servicos' : '/para-sua-empresa'} className="hub-item more"><Icon name="seta" />Ver outros serviços</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="h-sit" style={{ paddingBottom: 24 }}>
+        <div className="wrap">
+          <h2 id="h-sit">O que está acontecendo?</h2>
+          <div className="grid" style={{ ['--min' as string]: '180px', marginTop: 20 }}>
+            {SERVICE_GROUPS_INFO.map((g) => (
+              <Link key={g.name} to={`/servicos#${slugify(g.name)}`} className="card" style={{ alignItems: 'flex-start' }}>
+                <span className="icon-box"><Icon name={g.icon} /></span>
+                <h3 style={{ fontSize: 18 }}>{g.name}</h3>
+                <p style={{ fontSize: 14 }}>{g.desc}</p>
               </Link>
             ))}
           </div>
